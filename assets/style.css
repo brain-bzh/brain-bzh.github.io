@@ -1430,9 +1430,21 @@ h2 em {
     padding: 44px 0 60px;
     min-height: auto;
   }
+  .hero {
+    padding-bottom: 8px;
+  }
+  /* Mobile: the graph fills the full width instead of floating in a padded box. */
   .hero-art {
-    margin-top: 36px;
-    aspect-ratio: 1.25;
+    margin-top: 16px;
+    aspect-ratio: auto;
+    padding: 0;
+  }
+  .hero-art svg {
+    position: static;
+    display: block;
+    width: 110%;
+    height: auto;
+    margin: -4% -5% -2%;
   }
   .hero-bottom {
     display: none;
