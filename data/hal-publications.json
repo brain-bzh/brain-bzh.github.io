@@ -432,7 +432,7 @@
     "title_s": [
       "An Inside Look at Deep Neural Networks using Graph Signal Processing"
     ],
-    "conferenceTitle_s": "2018 Information Theory and Applications Workshop (ITA)",
+    "conferenceTitle_s": "ITA 2018 -  Information Theory and Applications Workshop",
     "authFullName_s": [
       "Vincent Gripon",
       "Antonio Ortega",
@@ -745,7 +745,7 @@
     "uri_s": "https://hal.science/hal-02487422v1",
     "docType_s": "UNDEFINED",
     "arxivId_s": "1905.00496",
-    "producedDateY_i": 2020
+    "producedDateY_i": 2019
   },
   {
     "title_s": [
@@ -981,7 +981,7 @@
     "halId_s": "hal-02871252",
     "uri_s": "https://hal.science/hal-02871252v1",
     "docType_s": "COMM",
-    "producedDateY_i": 2020
+    "producedDateY_i": 2019
   },
   {
     "title_s": [
@@ -997,7 +997,7 @@
     "halId_s": "hal-02871259",
     "uri_s": "https://hal.science/hal-02871259v1",
     "docType_s": "COMM",
-    "producedDateY_i": 2020
+    "producedDateY_i": 2019
   },
   {
     "title_s": [
@@ -2901,24 +2901,6 @@
   },
   {
     "title_s": [
-      "Interpolation spatiale de signaux sur graphes avec une application pour la fusion d'ensembles de données EEG de diverses dimensions"
-    ],
-    "conferenceTitle_s": "GRETSI'23: XXIXème Colloque Francophone de Traitement du Signal et des Images",
-    "authFullName_s": [
-      "Yassine El Ouahidi",
-      "Lucas Drumetz",
-      "Giulia Lioi",
-      "Nicolas Farrugia",
-      "Bastien Pasdeloup",
-      "Vincent Gripon"
-    ],
-    "halId_s": "hal-04507161",
-    "uri_s": "https://hal.science/hal-04507161v1",
-    "docType_s": "COMM",
-    "producedDateY_i": 2023
-  },
-  {
-    "title_s": [
       "OUTRENOIR, une exploration des paysages sonores nocturnes à Cilaos et au Tévelave"
     ],
     "authFullName_s": [
@@ -4587,6 +4569,7 @@
     "halId_s": "hal-05633134",
     "uri_s": "https://hal.science/hal-05633134v1",
     "docType_s": "COMM",
+    "doiId_s": "10.52202/085713-0760",
     "producedDateY_i": 2025
   },
   {
@@ -5092,6 +5075,165 @@
     "docType_s": "COMM",
     "doiId_s": "10.18653/2026.uncertainlp-main.7",
     "producedDateY_i": 2026
+  },
+  {
+    "title_s": [
+      "An Extension of Convolutional Neural Networks to Irregular Domains Through Graph Inference and Translations Identification"
+    ],
+    "conferenceTitle_s": "Graph Signal Processing Workshop (GSP 2018)",
+    "authFullName_s": [
+      "Bastien Pasdeloup",
+      "Jean-Charles Vialatte",
+      "Vincent Gripon"
+    ],
+    "halId_s": "hal-05913619",
+    "uri_s": "https://hal.science/hal-05913619v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2018
+  },
+  {
+    "title_s": [
+      "Classifying Non-Stationary Time-Varying Signals on Graphs Through Their Deviation from a Stationary Behavior: Preliminary Results on EEG Signals"
+    ],
+    "conferenceTitle_s": "Graph Signal Processing Workshop (GSP 2018)",
+    "authFullName_s": [
+      "Ali Dadras",
+      "Bastien Pasdeloup"
+    ],
+    "halId_s": "hal-05913632",
+    "uri_s": "https://hal.science/hal-05913632v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2018
+  },
+  {
+    "title_s": [
+      "PyRat : Un Jeu Sérieux pour l'Enseignement de l'Informatique"
+    ],
+    "conferenceTitle_s": "Colloque QPES 2017 : Questions de Pédagogies dans l'Enseignement Supérieur",
+    "authFullName_s": [
+      "Bastien Pasdeloup",
+      "Marine Karmann"
+    ],
+    "halId_s": "hal-05913639",
+    "uri_s": "https://hal.science/hal-05913639v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2017
+  },
+  {
+    "title_s": [
+      "An Adaptive Iterated Local Search Using Reinforcement Learning for Solving Combinatorial Optimization Problems"
+    ],
+    "conferenceTitle_s": "CORS 2021 Annual Conference",
+    "authFullName_s": [
+      "Maryam Karimi-Mamaghan",
+      "Mehrdad Mohammadi",
+      "Bastien Pasdeloup",
+      "Romain Billot",
+      "Patrick Meyer"
+    ],
+    "halId_s": "hal-05913668",
+    "uri_s": "https://hal.science/hal-05913668v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2021
+  },
+  {
+    "title_s": [
+      "Utilisation de Méthodes d'Apprentissage Automatique pour Prédire l'Implantation d'un Pacemaker dans les Suites d'une Procédure de TAVI"
+    ],
+    "conferenceTitle_s": "Journées Recherche du CHU de Brest",
+    "authFullName_s": [
+      "Amine El Ouahidi",
+      "Yassine El Ouahidi",
+      "Jacques Mansourati",
+      "Romain Didier",
+      "Bastien Pasdeloup"
+    ],
+    "halId_s": "hal-05913672",
+    "uri_s": "https://hal.science/hal-05913672v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2022
+  },
+  {
+    "title_s": [
+      "Learning to Select Operators in Meta-Heuristics: Application to Flowshop Scheduling Problem"
+    ],
+    "conferenceTitle_s": "CORS/INFORMS International Conference 2022",
+    "authFullName_s": [
+      "Maryam Karimi-Mamaghan",
+      "Mehrdad Mohammadi",
+      "Bastien Pasdeloup",
+      "Patrick Meyer"
+    ],
+    "halId_s": "hal-05913677",
+    "uri_s": "https://hal.science/hal-05913677v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2022
+  },
+  {
+    "title_s": [
+      "A Genetic Algorithm for Learning the Parameters of an SRMP Preference Model"
+    ],
+    "conferenceTitle_s": "DA2PL 2022: From Multiple Criteria Decision Aid to Preference Learning",
+    "authFullName_s": [
+      "Bastien Pasdeloup",
+      "Arwa Khannoussi",
+      "Alexandru-Liviu Olteanu",
+      "Patrick Meyer"
+    ],
+    "halId_s": "hal-05913681",
+    "uri_s": "https://hal.science/hal-05913681v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2022
+  },
+  {
+    "title_s": [
+      "Cross-Dataset Few-Shot Learning for Motor Imagery BCI Classification"
+    ],
+    "conferenceTitle_s": "10th International BCI Meeting",
+    "authFullName_s": [
+      "Yassine El Ouahidi",
+      "Nicolas Farrugia",
+      "Bastien Pasdeloup",
+      "Vincent Gripon",
+      "Giulia Lioi"
+    ],
+    "halId_s": "hal-05913710",
+    "uri_s": "https://hal.science/hal-05913710v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2023
+  },
+  {
+    "title_s": [
+      "Cross-Dataset Few-Shot Learning for Motor Imagery BCI Classification"
+    ],
+    "conferenceTitle_s": "Journées CORTICO 2023",
+    "authFullName_s": [
+      "Yassine El Ouahidi",
+      "Nicolas Farrugia",
+      "Bastien Pasdeloup",
+      "Vincent Gripon",
+      "Giulia Lioi"
+    ],
+    "halId_s": "hal-05913714",
+    "uri_s": "https://hal.science/hal-05913714v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2023
+  },
+  {
+    "title_s": [
+      "Performance of Neural Clique Networks Subject to Synaptic Noise"
+    ],
+    "conferenceTitle_s": "COGNITIVE 2017 : The Ninth International Conference on Advanced Cognitive Technologies and Applications",
+    "authFullName_s": [
+      "Eliott Coyac",
+      "Vincent Gripon",
+      "Charlotte Langlais",
+      "Claude Berrou"
+    ],
+    "halId_s": "hal-05917485",
+    "uri_s": "https://hal.science/hal-05917485v1",
+    "docType_s": "COMM",
+    "producedDateY_i": 2017
   },
   {
     "title_s": [
