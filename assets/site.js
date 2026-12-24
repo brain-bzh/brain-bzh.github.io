@@ -122,10 +122,26 @@
     let focused = false;
     let frame = 0;
     let isVisible = true;
-    let lastCandidate = -1;
+    let drawPile = [];
+    let lastPerson;
     let revealedLinks = [];
     let highlightedProfile;
     let highlightTimeout;
+
+    // Shuffled pile: everyone appears once before anyone comes back
+    function drawPerson() {
+      if (!drawPile.length) {
+        drawPile = [...candidates];
+        for (let i = drawPile.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [drawPile[i], drawPile[j]] = [drawPile[j], drawPile[i]];
+        }
+        // The next draw is the last item: do not repeat the previous person across piles
+        if (drawPile.length > 1 && drawPile.at(-1) === lastPerson) drawPile.unshift(drawPile.pop());
+      }
+      lastPerson = drawPile.pop();
+      return lastPerson;
+    }
 
     function updateDiscovery(node) {
       svg.classList.remove('shows-discovery-emoji');
@@ -136,11 +152,7 @@
       if (!node?.discovery || !candidates.length) return;
 
       closeMenu();
-      const skipPrevious = lastCandidate >= 0 && candidates.length > 1;
-      const poolSize = skipPrevious ? candidates.length - 1 : candidates.length;
-      const drawIndex = Math.floor(Math.random() * poolSize);
-      lastCandidate = skipPrevious && drawIndex >= lastCandidate ? drawIndex + 1 : drawIndex;
-      const person = candidates[lastCandidate];
+      const person = drawPerson();
       svg.classList.toggle('shows-discovery-emoji', person.profile.id === 'person-alix-lamouroux');
       revealedLinks = person.supervisors.map((supervisor) => {
         const element = document.createElementNS(svgNamespace, 'line');
@@ -350,7 +362,7 @@
     function activate(node, index, fromKeyboard) {
       if (node.discovery) {
         setActive(index);
-        const person = candidates[lastCandidate];
+        const person = lastPerson;
         if (person) showDiscoveredProfile(person.profile);
       } else if (memberLinks(node).length) {
         setActive(index);
