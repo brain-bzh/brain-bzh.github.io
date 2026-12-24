@@ -1,3 +1,4 @@
+# Optional supervisors list: documented thesis supervisors with a portrait in the homepage graph.
 - group: Permanent researchers
   members:
     - name: Nicolas Farrugia
@@ -38,8 +39,12 @@
 - group: PhD students
   members:
     - name: Ismail Amessegher
+      # https://www.mathieuleonardon.com/files/cv.pdf#page=3
+      supervisors: [Mathieu Léonardon]
       avatar: /assets/img/people/ismail-amessegher.jpg
     - name: Réda Bensaid
+      # https://www.vincent-gripon.com/files/cv.pdf#page=6
+      supervisors: [Vincent Gripon]
       scholar: https://scholar.google.com/citations?user=InQw64sAAAAJ
       avatar: /assets/img/people/reda-bensaid.png
     - name: Lucas Benoit
@@ -51,23 +56,39 @@
       scholar: https://scholar.google.com/citations?user=FI9X9R4AAAAJ
       avatar: /assets/img/people/baptiste-hilaire.jpg
     - name: Kaiteng Jiang
+      # https://ax-le.github.io/supervision/
+      supervisors: [Nicolas Farrugia, Axel Marmoret, Mathieu Léonardon]
       avatar: /assets/img/people/kaiteng-jiang.jpg
     - name: Tévchhorpoan Khieu
       avatar: /assets/img/people/tevchhorpoan-khieu.jpeg
     - name: Lucie Jean-Labadye
+      # https://ax-le.github.io/supervision/
+      supervisors: [Nicolas Farrugia, Axel Marmoret]
       avatar: /assets/img/people/lucie-jean-labadye.svg
     - name: Elise Lagarde
       avatar: /assets/img/people/elise-lagarde.jpeg
     - name: Jonathan Lys
+      # https://ax-le.github.io/supervision/
+      supervisors: [Vincent Gripon, Axel Marmoret, Bastien Pasdeloup]
       scholar: https://scholar.google.com/citations?user=heUq7WEAAAAJ
       avatar: /assets/img/people/jonathan-lys.jpg
     - name: Jérémy Morlier
       scholar: https://scholar.google.com/citations?user=oWRu5csAAAAJ
-      avatar: /assets/img/people/jeremy-morlier.svg
+      # https://www.imt-atlantique.fr/en/events/jeremy-morlier-thesis-defence
+      supervisors: [Vincent Gripon, Mathieu Léonardon]
+      avatar: /assets/img/people/jeremy-morlier.png
+      avatar_crop: true
     - name: Joshua Rivera
+      # https://bastienpasdeloup.github.io/research
+      supervisors: [Bastien Pasdeloup]
       scholar: https://scholar.google.com/citations?user=Ta024bgAAAAJ
       avatar: /assets/img/people/joshua-rivera.jpg
     - name: Nolan Sisouphanthong
+      # https://cluster-sequoia.univ-rennes.fr/fr/graph-signal-processing-interpreting-and-steering-multimodal-llms-portee-par-nicolas-farrugia
+      # https://bastienpasdeloup.github.io/research
+      supervisors: [Nicolas Farrugia, Bastien Pasdeloup]
       avatar: /assets/img/people/nolan-sisouphanthong.jpeg
     - name: Alexandre Thouvenot
+      # https://www.vincent-gripon.com/files/cv.pdf#page=6
+      supervisors: [Vincent Gripon]
       avatar: /assets/img/people/alexandre-thouvenot.svg

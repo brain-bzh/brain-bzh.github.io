@@ -108,7 +108,7 @@ permalink: /
       </div>
       <div class="hero-art">
         <svg class="network-art" viewBox="0 0 440 400" fill="none" role="img" tabindex="0"
-          aria-label="Interactive network illustration. Move over the nodes, click to explore publications, or use arrow keys and Escape.">
+          aria-label="Team network. Select a portrait for profile links. Hover over a small dot to discover a PhD student or alum and their BRAIN supervisors, then select it to jump to their profile. Use the arrow keys to explore, Enter to select, and Escape to clear.">
           <defs>
             <clipPath id="clip-node-outer">
               <circle cx="0" cy="0" r="20" />
@@ -148,6 +148,7 @@ permalink: /
             <line data-from="6" data-to="8" x1="170" y1="303" x2="143" y2="347" />
           </g>
           <g class="network-pulses" aria-hidden="true"></g>
+          <g class="supervision-links" aria-hidden="true"></g>
           <g class="network-nodes" fill="currentColor">
             <g class="network-node" data-x="72" data-y="246" data-name="Axel Marmoret"
               data-role="Associate Professor · Audio &amp; Tensor Signals"
@@ -237,39 +238,17 @@ permalink: /
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Mathieu Léonardon</text>
               </g>
             </g>
-            <g class="network-node network-node-pillar" data-x="170" data-y="303" data-name="Thrifty AI"
-              data-role="Few-Shot &amp; Low-Data Representations"
-              data-href="#research" transform="translate(170 303)">
-              <title>Thrifty AI — Few-Shot Learning</title>
-              <circle class="node-halo" r="22" />
-              <circle class="node-ring" r="13" />
+            <g class="network-node" data-discovery data-x="170" data-y="303" transform="translate(170 303)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
-              <g class="node-caption" aria-hidden="true">
-                <rect class="node-caption-bg" x="-38" y="12" width="76" height="18" rx="9" />
-                <text class="node-caption-text" x="0" y="21" text-anchor="middle">Thrifty AI</text>
-              </g>
             </g>
-            <g class="network-node network-node-pillar" data-x="130" data-y="299" data-name="Compression"
-              data-role="Efficient &amp; Edge AI Systems" data-href="#research" transform="translate(130 299)">
-              <title>Compression of AI — Edge &amp; Hardware Efficiency</title>
-              <circle class="node-halo" r="22" />
-              <circle class="node-ring" r="13" />
+            <g class="network-node" data-discovery data-x="130" data-y="299" transform="translate(130 299)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
-              <g class="node-caption" aria-hidden="true">
-                <rect class="node-caption-bg" x="-44" y="12" width="88" height="18" rx="9" />
-                <text class="node-caption-text" x="0" y="21" text-anchor="middle">Compression</text>
-              </g>
             </g>
-            <g class="network-node network-node-pillar" data-x="143" data-y="347" data-name="Geometry"
-              data-role="Latent Manifolds &amp; Graph Signals" data-href="#research" transform="translate(143 347)">
-              <title>Geometry and AI — Latent Spaces &amp; Graphs</title>
-              <circle class="node-halo" r="22" />
-              <circle class="node-ring" r="13" />
+            <g class="network-node" data-discovery data-x="143" data-y="347" transform="translate(143 347)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
-              <g class="node-caption" aria-hidden="true">
-                <rect class="node-caption-bg" x="-38" y="12" width="76" height="18" rx="9" />
-                <text class="node-caption-text" x="0" y="21" text-anchor="middle">Geometry</text>
-              </g>
             </g>
             <g class="network-node" data-x="212" data-y="95" data-name="Vincent Gripon"
               data-role="Full Professor · Team Lead" {% include member-links.liquid name="Vincent Gripon" %}
@@ -288,7 +267,22 @@ permalink: /
               </g>
             </g>
           </g>
+          <text class="supervision-caption" text-anchor="middle" aria-hidden="true" visibility="hidden">
+            <tspan class="supervision-name" x="0" y="19"></tspan>
+            <tspan class="supervision-role" x="0" y="32"></tspan>
+          </text>
         </svg>
+        <div class="supervision-announcement" role="status"></div>
+        {% assign phd_group = site.data.people | where: 'group', 'PhD students' | first %}
+        {% assign phd_names = phd_group.members | map: 'name' %}
+        {% assign candidates = phd_group.members | concat: site.data.alumni %}
+        <template id="network-candidates">
+          {% for member in candidates %}{% if member.supervisors.size > 0 %}
+            <span data-supervisors="{{ member.supervisors | jsonify | escape }}"
+              data-profile="person-{{ member.name | slugify: 'latin' }}"
+              data-role="{% if phd_names contains member.name %}PhD student{% else %}Alum{% endif %}">{{ member.name | escape }}</span>
+          {% endif %}{% endfor %}
+        </template>
       </div>
     </section>
 
@@ -442,9 +436,14 @@ permalink: /
             {% assign is_permanent = forloop.first %}
             {% for member in group.members %}
             {% assign last_name = member.name | split: ' ' | last %}
-            <div class="person-card"
+            <div class="person-card" id="person-{{ member.name | slugify: 'latin' }}" tabindex="-1"
               data-member-group="{% if is_permanent %}permanent{% else %}researchers{% endif %}">
-              {% if member.avatar %}
+              {% if member.avatar_crop %}
+              <span class="person-avatar person-avatar-crop">
+                <img src="{{ member.avatar | relative_url }}" alt="{{ member.name | escape }}"
+                  width="200" height="145" loading="lazy">
+              </span>
+              {% elsif member.avatar %}
               <img class="person-avatar" src="{{ member.avatar | relative_url }}" alt="{{ member.name | escape }}"
                 width="48" height="48" loading="lazy">
               {% endif %}
@@ -507,7 +506,7 @@ permalink: /
           <h3 class="alumni-title">Alumni</h3>
           <ul class="alumni-list">
             {% for member in site.data.alumni %}
-            <li class="alumni-item">
+            <li class="alumni-item" id="person-{{ member.name | slugify: 'latin' }}" tabindex="-1">
               <span class="alumni-name">{{ member.name | escape }}{% if member.phd %} <small>PhD {{ member.phd }}</small>{% elsif member.role %} <small>{{ member.role | escape }}</small>{% endif %}</span>
               <span class="person-actions">
                 {% if member.website %}<a class="person-icon-link" href="{{ member.website }}" target="_blank" rel="noopener noreferrer" title="Website of {{ member.name | escape }}" aria-label="Personal website of {{ member.name | escape }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></a>{% endif %}

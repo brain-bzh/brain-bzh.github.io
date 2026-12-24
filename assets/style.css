@@ -1010,6 +1010,21 @@ h2 em {
   transition: transform .25s ease, border-color .25s ease;
 }
 
+.person-avatar-crop {
+  position: relative;
+  overflow: hidden;
+}
+
+.person-avatar-crop img {
+  position: absolute;
+  /* Frame the central 112 × 112 area of the 200 × 145 source. */
+  width: 178.57%;
+  max-width: none;
+  height: auto;
+  left: -32.14%;
+  top: -13.39%;
+}
+
 .person-card:hover .person-avatar {
   transform: scale(1.06);
   border-color: #087e96;
@@ -1227,17 +1242,6 @@ h2 em {
 
 .network-edges line {
   opacity: .42;
-  transition: opacity .32s ease, stroke .32s ease, stroke-width .32s ease;
-}
-
-.network-art.has-active-node .network-edges line {
-  opacity: .16;
-}
-
-.network-art.has-active-node .network-edges line.is-active {
-  opacity: .92;
-  stroke: #078aa6;
-  stroke-width: 2.2;
 }
 
 /* Signal Pulses on Network Edges */
@@ -1245,18 +1249,6 @@ h2 em {
   fill: #087e96;
   opacity: .55;
   pointer-events: none;
-  transition: opacity .25s ease, r .25s ease, fill .25s ease;
-}
-
-.network-art.has-active-node .signal-pulse {
-  opacity: .15;
-}
-
-.network-art.has-active-node .signal-pulse.is-active {
-  opacity: 1;
-  fill: #00b4d8;
-  r: 3.4px;
-  filter: drop-shadow(0 0 4px rgba(0, 180, 216, 0.7));
 }
 
 .network-rest-rings circle {
@@ -1318,6 +1310,40 @@ h2 em {
 
 .network-node {
   cursor: pointer;
+}
+
+.supervision-links {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.supervision-caption {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.supervision-role {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.supervision-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html[data-theme="dark"] .supervision-links {
+  stroke: var(--lime);
 }
 
 /* Node Caption / Tooltip on Hover */
@@ -1895,10 +1921,6 @@ html[data-theme="dark"] .footer {
   color: #7d9ba8;
 }
 
-html[data-theme="dark"] .network-art.has-active-node .network-edges line.is-active {
-  stroke: #4ecfe9;
-}
-
 html[data-theme="dark"] .signal-pulse {
   fill: #38c0dc;
 }
@@ -2101,6 +2123,13 @@ body {
 
 .alumni-name {
   font-weight: 600;
+}
+
+.person-card.is-discovery-target,
+.alumni-item.is-discovery-target {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (max-width: 700px) {

@@ -45,6 +45,12 @@
   const svg = document.querySelector('.network-art');
   if (svg) {
     const pulseGroup = svg.querySelector('.network-pulses');
+    const supervisionLinks = svg.querySelector('.supervision-links');
+    const supervisionCaption = svg.querySelector('.supervision-caption');
+    const supervisionName = supervisionCaption.querySelector('.supervision-name');
+    const supervisionRole = supervisionCaption.querySelector('.supervision-role');
+    const supervisionAnnouncement = document.querySelector('.supervision-announcement');
+    const svgNamespace = 'http://www.w3.org/2000/svg';
 
     const nodes = [...svg.querySelectorAll('.network-node')].map((element, i) => {
       const x = Number(element.dataset.x);
@@ -63,9 +69,19 @@
         name: element.dataset.name || '',
         role: element.dataset.role || '',
         href: element.dataset.href || '',
+        discovery: element.hasAttribute('data-discovery'),
       };
     });
 
+    const nodesByName = new Map(nodes.filter((node) => node.name).map((node) => [node.name, node]));
+    const candidates = [...document.getElementById('network-candidates').content.querySelectorAll('span')]
+      .map((element) => ({
+        name: element.textContent,
+        role: element.dataset.role,
+        profile: document.getElementById(element.dataset.profile),
+        supervisors: JSON.parse(element.dataset.supervisors).map((name) => nodesByName.get(name)).filter(Boolean),
+      }))
+      .filter((person) => person.profile && person.supervisors.length > 0);
     const edges = [...svg.querySelectorAll('.network-edges line')].map((element) => ({
       element,
       from: Number(element.dataset.from),
@@ -77,7 +93,7 @@
     if (pulseGroup) {
       edges.forEach((edge, idx) => {
         if (idx % 2 === 0 || edge.from === 2 || edge.to === 2) {
-          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          const circle = document.createElementNS(svgNamespace, 'circle');
           circle.setAttribute('class', 'signal-pulse');
           circle.setAttribute('r', '2.5');
           pulseGroup.appendChild(circle);
@@ -97,15 +113,48 @@
     let focused = false;
     let frame = 0;
     let isVisible = true;
+    let lastCandidate = -1;
+    let revealedLinks = [];
+    let highlightedProfile;
+    let highlightTimeout;
+
+    function updateDiscovery(node) {
+      revealedLinks = [];
+      supervisionLinks.replaceChildren();
+      supervisionCaption.setAttribute('visibility', 'hidden');
+      supervisionAnnouncement.textContent = '';
+      if (!node?.discovery || !candidates.length) return;
+
+      closeMenu();
+      const skipPrevious = lastCandidate >= 0 && candidates.length > 1;
+      const poolSize = skipPrevious ? candidates.length - 1 : candidates.length;
+      const drawIndex = Math.floor(Math.random() * poolSize);
+      lastCandidate = skipPrevious && drawIndex >= lastCandidate ? drawIndex + 1 : drawIndex;
+      const person = candidates[lastCandidate];
+      revealedLinks = person.supervisors.map((supervisor) => {
+        const element = document.createElementNS(svgNamespace, 'line');
+        supervisionLinks.appendChild(element);
+        return { element, from: node, to: supervisor };
+      });
+      supervisionName.textContent = person.name;
+      supervisionRole.textContent = `${person.role} · BRAIN supervision`;
+      const supervisorNames = person.supervisors.map((supervisor) => supervisor.name).join(', ');
+      supervisionAnnouncement.textContent = `${person.name}, ${person.role}. BRAIN supervision: ${supervisorNames}.`;
+    }
 
     function setActive(index) {
       if (active === index) return;
       active = index;
       nodes.forEach((node, i) => node.element.classList.toggle('is-active', i === index));
-      edges.forEach((edge) =>
-        edge.element.classList.toggle('is-active', index >= 0 && (edge.from === index || edge.to === index))
-      );
-      svg.classList.toggle('has-active-node', index >= 0);
+      svg.classList.toggle('has-active-node', index >= 0 && !nodes[index].discovery);
+      updateDiscovery(nodes[index]);
+    }
+
+    function positionLine(element, from, to) {
+      element.setAttribute('x1', from.px.toFixed(2));
+      element.setAttribute('y1', from.py.toFixed(2));
+      element.setAttribute('x2', to.px.toFixed(2));
+      element.setAttribute('y2', to.py.toFixed(2));
     }
 
     function draw(now) {
@@ -149,27 +198,19 @@
         node.element.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
       });
 
-      edges.forEach(({ element, from, to }) => {
-        element.setAttribute('x1', nodes[from].px.toFixed(2));
-        element.setAttribute('y1', nodes[from].py.toFixed(2));
-        element.setAttribute('x2', nodes[to].px.toFixed(2));
-        element.setAttribute('y2', nodes[to].py.toFixed(2));
-      });
+      edges.forEach(({ element, from, to }) => positionLine(element, nodes[from], nodes[to]));
+      revealedLinks.forEach(({ element, from, to }) => positionLine(element, from, to));
+      if (revealedLinks.length) {
+        const node = nodes[active];
+        supervisionCaption.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
+        supervisionCaption.setAttribute('visibility', 'visible');
+      }
 
       // Animate signal pulses along edges
       pulses.forEach((pulse) => {
         const edge = edges[pulse.edgeIndex];
-        const isEdgeActive = active >= 0 && (edge.from === active || edge.to === active);
-        const speedMultiplier = isEdgeActive ? 2.1 : 1;
-
         if (!reducedMotion.matches) {
-          if (isEdgeActive) {
-            // Radiate outward from the active node
-            const dir = edge.from === active ? 1 : -1;
-            pulse.t = (pulse.t + pulse.speed * speedMultiplier * dir + 1) % 1;
-          } else {
-            pulse.t = (pulse.t + pulse.speed * pulse.dir + 1) % 1;
-          }
+          pulse.t = (pulse.t + pulse.speed * pulse.dir + 1) % 1;
         }
 
         const n1 = nodes[edge.from];
@@ -178,7 +219,6 @@
         const cy = n1.py + (n2.py - n1.py) * pulse.t;
         pulse.element.setAttribute('cx', cx.toFixed(2));
         pulse.element.setAttribute('cy', cy.toFixed(2));
-        pulse.element.classList.toggle('is-active', isEdgeActive);
       });
 
       if (keepRunning) {
@@ -202,16 +242,17 @@
     function updatePointer(event) {
       const point = pointFor(event);
       if (!point) return;
-      pointer = point;
       let nearest = -1;
       let best = 85;
       nodes.forEach((node, i) => {
         const distance = Math.hypot(node.px - point.x, node.py - point.y);
+        if (node.discovery && distance > 18) return;
         if (distance < best) {
           nearest = i;
           best = distance;
         }
       });
+      pointer = point;
       setActive(nearest);
       schedule();
     }
@@ -219,9 +260,10 @@
     svg.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'touch') updatePointer(event);
     });
-    svg.addEventListener('pointerleave', () => {
+    svg.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      if (!focused || (pointer && nodes[active]?.discovery)) setActive(-1);
       pointer = null;
-      if (!focused) setActive(-1);
       schedule();
     });
     svg.addEventListener('pointerdown', (event) => {
@@ -280,8 +322,26 @@
       }
     }
 
+    function showDiscoveredProfile(profile) {
+      clearTimeout(highlightTimeout);
+      highlightedProfile?.classList.remove('is-discovery-target');
+      highlightedProfile = profile;
+      profile.classList.add('is-discovery-target');
+      setActive(-1);
+      profile.focus({ preventScroll: true });
+      profile.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+      highlightTimeout = setTimeout(() => {
+        profile.classList.remove('is-discovery-target');
+        highlightedProfile = null;
+      }, 2400);
+    }
+
     function activate(node, index, fromKeyboard) {
-      if (memberLinks(node).length) {
+      if (node.discovery) {
+        setActive(index);
+        const person = candidates[lastCandidate];
+        if (person) showDiscoveredProfile(person.profile);
+      } else if (memberLinks(node).length) {
         setActive(index);
         openMenu(node, fromKeyboard);
       } else if (node.href) {
@@ -295,11 +355,13 @@
       node.element.addEventListener('click', (event) => {
         event.stopPropagation();
         activate(node, index, false);
+        schedule();
       });
     });
 
     document.addEventListener('click', (event) => {
       if (!menu.hidden && !menu.contains(event.target)) closeMenu();
+      if (nodes[active]?.discovery && !svg.contains(event.target)) setActive(-1);
     });
     window.addEventListener('resize', closeMenu);
     menu.addEventListener('keydown', (event) => {
