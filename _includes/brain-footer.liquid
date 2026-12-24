@@ -3,3 +3,6 @@
           class="wordmark-dot">.</span></span></a>
     <p>BRoader Artificial INtelligence<br>IMT Atlantique · Lab-STICC · Brest, France</p><a href="#top">Back to top ↑</a>
   </footer>
+{% if jekyll.environment == 'production' and site.analytics.cloudflare %}
+  {% al_analytics_scripts %}
+{% endif %}
