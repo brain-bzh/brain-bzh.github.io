@@ -120,6 +120,8 @@
   scholar: https://scholar.google.com/citations?user=2hA2XZcAAAAJ
   linkedin: https://www.linkedin.com/in/ilyass-moummad/
   phd: 2024
+- name: Manon Renault
+  role: Research engineer
 - name: Hugo Tessier
   # https://www.vincent-gripon.com/files/cv.pdf#page=6
   # https://www.mathieuleonardon.com/files/cv.pdf#page=3
@@ -133,3 +135,6 @@
   linkedin: https://www.linkedin.com/in/jean-charles-vialatte-5719aa94/
   phd: 2018
   scholar: https://scholar.google.com/citations?user=D_pgupUAAAAJ
+- name: Hamoud Younes
+  # https://www.mathieuleonardon.com/files/cv.pdf#page=3
+  role: Postdoc
