@@ -88,9 +88,9 @@
         name: element.textContent,
         role: element.dataset.role,
         profile: document.getElementById(element.dataset.profile),
-        supervisors: JSON.parse(element.dataset.supervisors).map((name) => nodesByName.get(name)).filter(Boolean),
+        supervisors: (JSON.parse(element.dataset.supervisors) || []).map((name) => nodesByName.get(name)).filter(Boolean),
       }))
-      .filter((person) => person.profile && person.supervisors.length > 0);
+      .filter((person) => person.profile);
     const edges = [...svg.querySelectorAll('.network-edges line')].map((element) => ({
       element,
       from: Number(element.dataset.from),
@@ -160,9 +160,10 @@
         return { element, from: node, to: supervisor };
       });
       supervisionName.textContent = person.name;
-      supervisionRole.textContent = `${person.role} · BRAIN supervision`;
+      const supervised = person.supervisors.length > 0;
+      supervisionRole.textContent = supervised ? `${person.role} · BRAIN supervision` : person.role;
       const supervisorNames = person.supervisors.map((supervisor) => supervisor.name).join(', ');
-      supervisionAnnouncement.textContent = `${person.name}, ${person.role}. BRAIN supervision: ${supervisorNames}.`;
+      supervisionAnnouncement.textContent = `${person.name}, ${person.role}.${supervised ? ` BRAIN supervision: ${supervisorNames}.` : ''}`;
     }
 
     function setActive(index) {

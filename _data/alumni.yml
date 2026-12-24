@@ -3,7 +3,8 @@
 # defended under a BRAIN permanent member's (co-)supervision).
 # Optional fields: phd (defence year), role (shown when there is no phd), scholar, linkedin, website.
 # hal: false hides the Publications link when HAL has no record under the name.
-# Optional supervisors list: documented thesis supervisors with a portrait in the homepage graph.
+# Everyone here is drawn in the homepage graph.
+# Optional supervisors list: documented supervisors, linked to their portrait in that graph.
 - name: Aymane Abdali
   # https://www.vincent-gripon.com/files/cv.pdf#page=6
   supervisors: [Vincent Gripon]
@@ -121,6 +122,7 @@
   linkedin: https://www.linkedin.com/in/ilyass-moummad/
   phd: 2024
 - name: Manon Renault
+  supervisors: [Bastien Pasdeloup, Mathieu Léonardon]
   linkedin: https://www.linkedin.com/in/manon-renault-pro/
   role: Research engineer
 - name: Hugo Tessier
@@ -138,5 +140,6 @@
   scholar: https://scholar.google.com/citations?user=D_pgupUAAAAJ
 - name: Hamoud Younes
   # https://www.mathieuleonardon.com/files/cv.pdf#page=3
+  supervisors: [Mathieu Léonardon]
   linkedin: https://www.linkedin.com/in/hamoud-younes-phd-7b53891ab/
   role: Postdoc

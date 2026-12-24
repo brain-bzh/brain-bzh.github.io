@@ -108,7 +108,7 @@ permalink: /
       </div>
       <div class="hero-art">
         <svg class="network-art" viewBox="0 0 440 400" fill="none" role="img" tabindex="0"
-          aria-label="Team network. Select a portrait for profile links. Hover over a small dot to discover a PhD student or alum and their BRAIN supervisors, then select it to jump to their profile. Use the arrow keys to explore, Enter to select, and Escape to clear.">
+          aria-label="Team network. Select a portrait for profile links. Hover over a small dot to discover a team member or alum and their BRAIN supervisors, then select it to jump to their profile. Use the arrow keys to explore, Enter to select, and Escape to clear.">
           <defs>
             <clipPath id="clip-node-outer">
               <circle cx="0" cy="0" r="20" />
@@ -288,15 +288,18 @@ permalink: /
           </text>
         </svg>
         <div class="supervision-announcement" role="status"></div>
-        {% assign phd_group = site.data.people | where: 'group', 'PhD students' | first %}
-        {% assign phd_names = phd_group.members | map: 'name' %}
-        {% assign candidates = phd_group.members | concat: site.data.alumni %}
+        {% comment %} Same data as the People section: everyone but the permanent members, plus all alumni. {% endcomment %}
         <template id="network-candidates">
-          {% for member in candidates %}{% if member.supervisors.size > 0 %}
+          {% for group in site.data.people offset: 1 %}{% for member in group.members %}
             <span data-supervisors="{{ member.supervisors | jsonify | escape }}"
               data-profile="person-{{ member.name | slugify: 'latin' }}"
-              data-role="{% if phd_names contains member.name %}PhD student{% else %}Alum{% endif %}">{{ member.name | escape }}</span>
-          {% endif %}{% endfor %}
+              data-role="{% if group.group == 'PhD students' %}PhD student{% else %}Postdoc{% endif %}">{{ member.name | escape }}</span>
+          {% endfor %}{% endfor %}
+          {% for member in site.data.alumni %}
+            <span data-supervisors="{{ member.supervisors | jsonify | escape }}"
+              data-profile="person-{{ member.name | slugify: 'latin' }}"
+              data-role="Alum">{{ member.name | escape }}</span>
+          {% endfor %}
         </template>
       </div>
     </section>

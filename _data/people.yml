@@ -1,4 +1,5 @@
-# Optional supervisors list: documented thesis supervisors with a portrait in the homepage graph.
+# Everyone but the permanent researchers is drawn in the homepage graph.
+# Optional supervisors list: documented supervisors, linked to their portrait in that graph.
 - group: Permanent researchers
   members:
     - name: Nicolas Farrugia
