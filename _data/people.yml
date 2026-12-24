@@ -34,6 +34,7 @@
 - group: Postdoctoral researchers
   members:
     - name: Venkatesh Subramani
+      supervisors: [Giulia Lioi, Nicolas Farrugia]
       website: https://venkateshness.github.io
       scholar: https://scholar.google.com/citations?user=4aZ_rOIAAAAJ
       avatar: /assets/img/people/venkatesh-subramani.jpg
@@ -49,11 +50,14 @@
       scholar: https://scholar.google.com/citations?user=InQw64sAAAAJ
       avatar: /assets/img/people/reda-bensaid.png
     - name: Lucas Benoit
+      supervisors: [Giulia Lioi]
       scholar: https://scholar.google.com/citations?user=WvgNCFEAAAAJ
       avatar: /assets/img/people/lucas-benoit.jpg
     - name: Philippe Forest
+      supervisors: [Giulia Lioi]
       avatar: /assets/img/people/philippe-forest.jpg
     - name: Baptiste Hilaire
+      supervisors: [Axel Marmoret]
       scholar: https://scholar.google.com/citations?user=FI9X9R4AAAAJ
       avatar: /assets/img/people/baptiste-hilaire.jpg
     - name: Kaiteng Jiang
@@ -61,12 +65,14 @@
       supervisors: [Nicolas Farrugia, Axel Marmoret, Mathieu Léonardon]
       avatar: /assets/img/people/kaiteng-jiang.jpg
     - name: Tévchhorpoan Khieu
+      supervisors: [Mathieu Léonardon]
       avatar: /assets/img/people/tevchhorpoan-khieu.jpeg
     - name: Lucie Jean-Labadye
       # https://ax-le.github.io/supervision/
       supervisors: [Nicolas Farrugia, Axel Marmoret]
       avatar: /assets/img/people/lucie-jean-labadye.svg
     - name: Elise Lagarde
+      supervisors: [Mathieu Léonardon]
       avatar: /assets/img/people/elise-lagarde.jpeg
     - name: Jonathan Lys
       # https://ax-le.github.io/supervision/
