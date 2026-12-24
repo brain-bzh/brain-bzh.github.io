@@ -117,6 +117,14 @@ permalink: /
               <stop offset="0%" stop-color="#4ecfe9" stop-opacity="0.45" />
               <stop offset="100%" stop-color="#087e96" stop-opacity="0" />
             </radialGradient>
+
+            <g id="seasonal-santa-hat">
+              <path d="M-15 -16 Q-11 -29 -3 -34 Q7 -40 16 -34 L22 -27 Q15 -30 11 -28 L16 -17 Z"
+                fill="#c62632" stroke="#8f1824" stroke-width="1" stroke-linejoin="round" />
+              <path d="M-15 -19 Q0 -23 15 -20 Q19 -19 18 -15 Q17 -13 14 -14 Q0 -17 -14 -13 Q-18 -12 -18 -16 Q-18 -18 -15 -19 Z"
+                fill="#fff9ee" stroke="#d9c8b7" stroke-width=".8" />
+              <circle cx="22" cy="-27" r="4" fill="#fff9ee" stroke="#d9c8b7" stroke-width=".8" />
+            </g>
           </defs>
           <g class="art-grid" stroke="currentColor">
             <path d="M20 80H420M20 160H420M20 240H420M20 320H420M100 20V380M180 20V380M260 20V380M340 20V380" />
@@ -161,6 +169,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/axel-marmoret.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-46" y="23" width="92" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Axel Marmoret</text>
@@ -177,6 +186,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/nicolas-farrugia.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-52" y="23" width="104" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Nicolas Farrugia</text>
@@ -201,6 +211,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/bastien-pasdeloup.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-55" y="23" width="110" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Bastien Pasdeloup</text>
@@ -217,6 +228,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/giulia-lioi.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-38" y="23" width="76" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Giulia Lioi</text>
@@ -233,6 +245,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/mathieu-leonardon.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-55" y="23" width="110" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Mathieu Léonardon</text>
@@ -261,6 +274,7 @@ permalink: /
                 xlink:href="{{ '/assets/img/people/vincent-gripon.jpg' | relative_url }}" x="-20" y="-20" width="40"
                 height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
               <circle class="node-border" cx="0" cy="0" r="20" />
+              <use class="seasonal-hat" href="#seasonal-santa-hat" aria-hidden="true" />
               <g class="node-caption" aria-hidden="true">
                 <rect class="node-caption-bg" x="-48" y="23" width="96" height="20" rx="10" />
                 <text class="node-caption-text" x="0" y="33" text-anchor="middle">Vincent Gripon</text>
@@ -268,6 +282,7 @@ permalink: /
             </g>
           </g>
           <text class="supervision-caption" text-anchor="middle" aria-hidden="true" visibility="hidden">
+            <tspan class="discovery-emoji" x="0" y="0" dominant-baseline="central">💩</tspan>
             <tspan class="supervision-name" x="0" y="19"></tspan>
             <tspan class="supervision-role" x="0" y="32"></tspan>
           </text>

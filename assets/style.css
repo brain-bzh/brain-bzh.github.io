@@ -2143,3 +2143,31 @@ body {
   font-weight: 400;
   color: var(--muted);
 }
+
+/* Seasonal hats and discovery emoji on the homepage graph */
+.discovery-emoji {
+  display: none;
+  font: normal 16px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  stroke: none;
+}
+
+.network-art.shows-discovery-emoji .discovery-emoji {
+  display: inline;
+}
+
+.network-art.shows-discovery-emoji [data-discovery].is-active {
+  cursor: none;
+}
+
+.network-art.shows-discovery-emoji [data-discovery].is-active .node-dot {
+  visibility: hidden;
+}
+
+.seasonal-hat {
+  display: none;
+  pointer-events: none;
+}
+
+.network-art.shows-holiday-hats .seasonal-hat {
+  display: inline;
+}

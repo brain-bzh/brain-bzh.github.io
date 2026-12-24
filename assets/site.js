@@ -44,6 +44,15 @@
   // ---------------------------------------------------------------------------
   const svg = document.querySelector('.network-art');
   if (svg) {
+    // Santa hats on the permanent members, from 20 December to 5 January (Paris time)
+    const calendar = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Paris', month: 'numeric', day: 'numeric',
+    });
+    const date = calendar.formatToParts(new Date());
+    const month = Number(date.find((part) => part.type === 'month').value);
+    const day = Number(date.find((part) => part.type === 'day').value);
+    svg.classList.toggle('shows-holiday-hats', (month === 12 && day >= 20) || (month === 1 && day <= 5));
+
     const pulseGroup = svg.querySelector('.network-pulses');
     const supervisionLinks = svg.querySelector('.supervision-links');
     const supervisionCaption = svg.querySelector('.supervision-caption');
@@ -119,6 +128,7 @@
     let highlightTimeout;
 
     function updateDiscovery(node) {
+      svg.classList.remove('shows-discovery-emoji');
       revealedLinks = [];
       supervisionLinks.replaceChildren();
       supervisionCaption.setAttribute('visibility', 'hidden');
@@ -131,6 +141,7 @@
       const drawIndex = Math.floor(Math.random() * poolSize);
       lastCandidate = skipPrevious && drawIndex >= lastCandidate ? drawIndex + 1 : drawIndex;
       const person = candidates[lastCandidate];
+      svg.classList.toggle('shows-discovery-emoji', person.profile.id === 'person-alix-lamouroux');
       revealedLinks = person.supervisors.map((supervisor) => {
         const element = document.createElementNS(svgNamespace, 'line');
         supervisionLinks.appendChild(element);
